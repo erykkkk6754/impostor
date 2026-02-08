@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Impostor Game</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<div class="container">
+    <h1>Impostor Game</h1>
+
+    <div class="setup">
+        <div class="row">
+            <label>Liczba impostorów:</label>
+            <select id="numImpostors">
+                <option value="1">1</option>
+                <option value="2">2</option>
+            </select>
+        </div>
+
+        <div class="row">
+            <input type="checkbox" id="unknownImpostors">
+            <label for="unknownImpostors">Nieznana liczba impostorów</label>
+        </div>
+
+        <div class="row">
+            <label>Dodaj gracza:</label>
+            <input type="text" id="playerName" placeholder="Imię gracza">
+            <button id="addPlayerBtn">Dodaj gracza</button>
+        </div>
+
+        <ul id="playerList"></ul>
+
+        <div class="row">
+            <button id="startGameBtn">Rozpocznij grę</button>
+            <button id="resetPlayersBtn" style="background:#ff4444;">Wyczyść listę graczy</button>
+        </div>
+    </div>
+
+    <div class="gameScreen" style="display:none;">
+        <h2 id="currentPlayerLabel"></h2>
+
+        <div class="roleContainer">
+            <button id="checkRoleBtn">Sprawdź swoją rolę</button>
+            <p id="roleDisplay"></p>
+            <p id="hintDisplay" style="font-style:italic; color:#ffbb33;"></p>
+        </div>
+
+        <p id="passwordDisplay" style="display:none;">
+            Hasło: <strong><span id="pwText"></span></strong>
+        </p>
+
+        <button id="nextPlayerBtn" style="display:none;">Następny gracz</button>
+        <button id="nextRoundBtn" style="display:none;">Następna runda</button>
+
+        <div id="endScreen" style="display:none;">
+            <h3>Lista graczy</h3>
+            <ul id="finalPlayerList"></ul>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
